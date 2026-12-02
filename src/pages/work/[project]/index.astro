@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PostRow from '../../../components/PostRow.astro';
+import { getProjects, getWork } from '../../../lib';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  const work = await getWork();
+  return projects.map((project, i) => ({
+    params: { project: project.id },
+    props: { project, posts: work.filter((w) => w.data.project === project.id), next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { project, posts, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const facts = [
+  ['역할', d.role], ['팀', d.team], ['기간', d.period], ['링크', d.link?.replace(/^https?:\/\//, '')],
+].filter(([, v]) => v);
+---
+<Base title={d.title} description={d.summary} image={d.thumbnail} nav="work">
+  <main class="wrap page">
+    <a href="/work/" class="muted back">← Work</a>
+    <section class="top">
+      <div class="titles">
+        <h1>{d.title}</h1>
+        <p>{d.summary}</p>
+      </div>
+      <div class="ctas">
+        {d.link && <a href={d.link} class="btn btn--accent" target="_blank" rel="noopener">서비스 보기 ↗</a>}
+        <a href={`/work/${project.id}/print/`} class="btn">PDF로 보기</a>
+      </div>
+    </section>
+    <div class="thumb hero">{d.thumbnail ? <img src={d.thumbnail} alt="" /> : <span>[대표 화면]</span>}</div>
+    <dl class="facts">
+      {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+
+    <section class="pdr">
+      {d.problem && <div><p class="eyebrow">01 문제</p><p>{d.problem}</p></div>}
+      {d.did.length > 0 && <div><p class="eyebrow">02 내가 한 일</p><ul>{d.did.map((x) => <li>{x}</li>)}</ul></div>}
+      {d.result && <div><p class="eyebrow">03 결과</p><p>{d.result}</p></div>}
+    </section>
+
+    <article class="prose body"><Content /></article>
+
+    {posts.length > 0 && (
+      <section class="related">
+        <div class="section-head"><h2>이 프로젝트 관련 글</h2></div>
+        <div>{posts.map((p) => <PostRow href={`/posts/${p.id}/`} title={p.data.title} date={p.data.pubDate} label={p.data.category} />)}</div>
+      </section>
+    )}
+
+    {next.id !== project.id && (
+      <a href={`/work/${next.id}/`} class="next"><span class="muted">다음 프로젝트</span><strong>{next.data.title} →</strong></a>
+    )}
+  </main>
+</Base>
+<style>
+  .page { padding-top: 48px; display: flex; flex-direction: column; gap: 32px; }
+  .back { font-size: 15px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .titles { display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.045em; line-height: 1.1; }
+  .titles p { font-size: 20px; color: var(--ink-3); }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero { aspect-ratio: 16/7; background: var(--ink); color: var(--ink-4); border-radius: 20px; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .facts div { background: var(--surface); padding: 18px 20px; }
+  dt { font-size: 13px; color: var(--ink-4); }
+  dd { margin: 4px 0 0; font-size: 17px; font-weight: 600; }
+  .pdr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; padding-top: 16px; }
+  .pdr div { display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.75; color: var(--ink-2); }
+  .pdr ul { margin: 0; padding-left: 18px; }
+  .body { max-width: var(--w-text); }
+  .related { border-top: 1px solid var(--ink); padding-top: 32px; display: flex; flex-direction: column; gap: 8px; }
+  .related h2 { font-size: 24px; }
+  .next { display: flex; justify-content: space-between; gap: 16px; padding: 24px; border-radius: 14px; background: var(--tint); flex-wrap: wrap; }
+</style>

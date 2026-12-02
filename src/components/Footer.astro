@@ -1,0 +1,19 @@
+---
+import { SITE } from '../lib';
+const links = [
+  SITE.instagram && { href: SITE.instagram, label: 'Instagram' },
+  SITE.linkedin && { href: SITE.linkedin, label: 'LinkedIn' },
+  { href: '/rss.xml', label: 'RSS' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<footer>
+  <div class="wrap row">
+    <span>© {new Date().getFullYear()} {SITE.author}</span>
+    <div class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--line); margin-top: 96px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--ink-4); }
+  .links { display: flex; gap: 20px; }
+</style>

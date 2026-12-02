@@ -1,0 +1,15 @@
+---
+// 글 frontmatter의 summary(최대 3줄). 인스타 카드 2번 장에도 같은 값이 쓰인다.
+const { items = [] } = Astro.props;
+---
+{items.length > 0 && (
+  <div class="box">
+    <p class="mono">{items.length}줄 요약</p>
+    <ol>{items.map((s: string) => <li>{s}</li>)}</ol>
+  </div>
+)}
+<style>
+  .box { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .mono { font-size: 13px; color: var(--accent); }
+  ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6; }
+</style>

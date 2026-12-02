@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNotes, fmtShort, readMin } from '../../lib';
+const notes = await getNotes();
+---
+<Base title="Notes" description="요즘 눈에 걸린 서비스, 이슈, 그냥 드는 생각.">
+  <main class="wrap">
+    <section class="head">
+      <h1>Notes</h1>
+      <p>요즘 눈에 걸린 서비스, 이슈, 그냥 드는 생각. 짧고 가볍게 씁니다.</p>
+    </section>
+    <div class="grid">
+      {notes.map((n, i) => (
+        <a href={`/notes/${n.id}/`} class:list={['note', { hot: i === 0 }]}>
+          <span class="mono">{fmtShort(n.data.pubDate)} · {readMin(n.body)}분</span>
+          <span class="t">{n.data.title}</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>
+<style>
+  .head { padding: 80px 0 48px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(36px, 5vw, 52px); letter-spacing: -0.04em; }
+  .head p { font-size: 18px; color: var(--ink-3); max-width: 560px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .note .mono { font-size: 13px; color: var(--ink-4); }
+  .t { font-size: 22px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
+  .hot { background: var(--accent); border-color: var(--accent); }
+  .hot, .hot:hover, .hot .mono { color: var(--on-accent); }
+</style>

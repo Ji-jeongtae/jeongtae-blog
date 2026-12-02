@@ -1,0 +1,22 @@
+/* 브랜드 값은 전부 여기에서만 바꾼다. 블로그, 다이어그램, 인스타 카드가 같이 따라간다. */
+:root {
+  --ink: #1c1b19;
+  --ink-2: #2e2c28;
+  --ink-3: #4a4740;
+  --ink-4: #6b665c;
+  --paper: #faf8f3;
+  --surface: #ffffff;
+  --tint: #efebe2;
+  --line: #e8e3d8;
+  --accent: #ff5b1f;        /* 면 색 (버튼, 카드 배경) */
+  --accent-text: #c2410c;   /* 글자로 쓸 때 (대비 4.5:1 이상) */
+  --accent-soft: #ffe9df;
+  --on-accent: #1c1b19;     /* accent 면 위의 글자 */
+
+  --font: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --w-text: 680px;
+  --w-page: 1080px;
+  --radius: 16px;
+}

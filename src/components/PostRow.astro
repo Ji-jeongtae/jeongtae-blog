@@ -1,0 +1,15 @@
+---
+import { fmtShort } from '../lib';
+const { href, title, date, label } = Astro.props;
+---
+<a href={href} class="row">
+  <span class="mono label">{label ?? fmtShort(date)}</span>
+  <span class="title">{title}</span>
+  {label && date && <span class="muted date">{fmtShort(date)}</span>}
+</a>
+<style>
+  .row { display: flex; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; flex-wrap: wrap; }
+  .label { font-size: 13px; color: var(--accent-text); width: 96px; }
+  .title { font-size: 18px; font-weight: 500; flex: 1; min-width: 240px; }
+  .date { font-size: 14px; }
+</style>

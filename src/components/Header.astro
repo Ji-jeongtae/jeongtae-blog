@@ -1,0 +1,27 @@
+---
+const { nav = 'default' } = Astro.props;
+const path = Astro.url.pathname;
+const items = [
+  { href: '/work/', label: 'Work' },
+  ...(nav === 'work' ? [] : [{ href: '/notes/', label: 'Notes' }]),
+  { href: '/about/', label: 'About' },
+];
+---
+<header>
+  <div class="wrap bar">
+    <a href="/" class="logo">jeongtae<span>.</span></a>
+    <nav>
+      {items.map((i) => (
+        <a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<style>
+  header { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  nav a[aria-current] { color: var(--accent-text); }
+</style>

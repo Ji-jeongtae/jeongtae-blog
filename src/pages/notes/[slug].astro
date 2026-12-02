@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SummaryBox from '../../components/SummaryBox.astro';
+import { getNotes, fmtDate, readMin } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const d = note.data;
+const { Content } = await render(note);
+---
+<Base title={d.title} description={d.description} type="article" pubDate={d.pubDate}>
+  <article class="article">
+    <a href="/notes/" class="muted">← Notes</a>
+    <h1>{d.title}</h1>
+    <p class="muted">{fmtDate(d.pubDate)} · {readMin(note.body)}분</p>
+    <SummaryBox items={d.summary} />
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  .article { max-width: var(--w-text); margin: 0 auto; padding: 56px 24px 0; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: clamp(28px, 4.5vw, 36px); text-wrap: balance; }
+</style>

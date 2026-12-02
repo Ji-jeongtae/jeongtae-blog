@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SummaryBox from '../../components/SummaryBox.astro';
+import { getWork, getProjects, fmtDate, readMin, SITE } from '../../lib';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  const projects = await getProjects();
+  return work.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, project: projects.find((p) => p.id === post.data.project), newer: work[i - 1] },
+  }));
+}
+const { post, project, newer } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+---
+<Base title={d.title} description={d.description} image={d.cover} type="article" pubDate={d.pubDate} canonical={d.canonical} nav="work">
+  <article class="article">
+    <a href={project ? `/work/${project.id}/` : '/work/'} class="muted back">← {project ? project.data.title : 'Work'}</a>
+    <header class="head">
+      <p class="mono tag"><span>{d.category}</span>{project && <span class="muted">{project.data.title}</span>}</p>
+      <h1>{d.title}</h1>
+      <p class="muted date">{fmtDate(d.pubDate)} · {readMin(post.body)}분 읽기</p>
+    </header>
+    <SummaryBox items={d.summary} />
+    <div class="prose"><Content /></div>
+    <footer class="end">
+      <div class="author">
+        <div class="avatar">정</div>
+        <div><strong>{SITE.author}</strong><p class="muted">PM · 서비스 기획 지망.</p></div>
+      </div>
+      {d.canonical && <a href={d.canonical} class="muted">원문 보기 ↗</a>}
+      {newer && <a href={`/posts/${newer.id}/`} class="next"><span class="muted">다음 글</span><strong>{newer.data.title} →</strong></a>}
+    </footer>
+  </article>
+</Base>
+<style>
+  .article { max-width: var(--w-text); margin: 0 auto; padding: 56px 24px 0; display: flex; flex-direction: column; gap: 28px; }
+  .back { font-size: 15px; }
+  .head { display: flex; flex-direction: column; gap: 16px; }
+  .tag { display: flex; gap: 10px; font-size: 13px; color: var(--accent-text); }
+  h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: -0.035em; text-wrap: balance; }
+  .date { font-size: 15px; }
+  .end { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 20px; }
+  .author { display: flex; gap: 16px; align-items: center; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex-shrink: 0; }
+  .author p { font-size: 14px; }
+  .next { display: flex; justify-content: space-between; gap: 16px; padding: 20px; border-radius: 12px; background: var(--tint); flex-wrap: wrap; }
+</style>

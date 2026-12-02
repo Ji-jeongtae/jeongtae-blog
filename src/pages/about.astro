@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib';
+// TODO: 경험, 일하는 방식, 연락처 채우기
+const exp = [
+  { when: '2026 —', what: 'Shapepage · 팀 Exit PM', desc: '1년 졸업프로젝트. 기획, 리서치, 가설 검증, 팀 의사결정 리드' },
+  { when: '[기간]', what: '명지대학교 RCY 봉사동아리', desc: '봉사 144시간' },
+];
+---
+<Base title="About">
+  <main class="wrap page">
+    <section class="intro">
+      <div class="thumb photo"><span>[프로필 사진]</span></div>
+      <div class="text">
+        <p class="eyebrow">About</p>
+        <h1>안녕하세요, 지정태입니다.</h1>
+        <p>명지대학교 디지털콘텐츠디자인학과 3학년이고, PM과 서비스 기획자를 목표로 하고 있습니다. 디자인을 배워서 화면이 어떻게 읽히는지 먼저 보고, 기획자로서 그 화면이 왜 필요한지를 따집니다.</p>
+        <p>지금은 팀 Exit(4명)의 PM으로 졸업프로젝트 Shapepage를 만들고 있습니다.</p>
+        <div class="ctas">
+          <a href="/resume.pdf" class="btn btn--accent">이력서 PDF ↓</a>
+          {SITE.email && <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>}
+        </div>
+      </div>
+    </section>
+    <section class="exp">
+      <h2>경험</h2>
+      {exp.map((e) => (
+        <div class="row"><span class="mono muted">{e.when}</span><div><strong>{e.what}</strong><p>{e.desc}</p></div></div>
+      ))}
+    </section>
+  </main>
+</Base>
+<style>
+  .page { padding-top: 80px; display: flex; flex-direction: column; gap: 72px; }
+  .intro { display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-start; }
+  .photo { width: 240px; aspect-ratio: 4/5; flex-shrink: 0; border-radius: 20px; }
+  .text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .text p { font-size: 18px; line-height: 1.8; color: var(--ink-2); }
+  h1 { font-size: clamp(32px, 4.5vw, 44px); letter-spacing: -0.04em; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .exp { border-top: 1px solid var(--ink); padding-top: 32px; display: flex; flex-direction: column; }
+  .exp h2 { font-size: 24px; margin-bottom: 12px; }
+  .row { display: flex; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .row .mono { width: 140px; font-size: 14px; }
+  .row strong { font-size: 18px; }
+  .row p { font-size: 15px; color: var(--ink-3); }
+</style>

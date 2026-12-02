@@ -1,0 +1,24 @@
+---
+const { project, count = 0, large = false } = Astro.props;
+const d = project.data;
+---
+<a href={`/work/${project.id}/`} class:list={['card', { large }]}>
+  <div class="thumb" style={`aspect-ratio:${large ? '16/9' : '4/3'}`}>
+    {d.thumbnail ? <img src={d.thumbnail} alt="" loading="lazy" /> : <span>{d.title}</span>}
+  </div>
+  <div class="meta">
+    <h3>{d.title}</h3>
+    <span class="mono muted">{d.period.slice(0, 4)} · {d.category}{count > 0 && ` · 관련 글 ${count}`}</span>
+  </div>
+  <p>{d.summary}</p>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .large { grid-column: span 2; }
+  @media (max-width: 720px) { .large { grid-column: auto; } }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h3 { font-size: 20px; }
+  .large h3 { font-size: 24px; }
+  .meta span { font-size: 13px; }
+  p { font-size: 15px; color: var(--ink-3); line-height: 1.6; }
+</style>
